@@ -1,0 +1,76 @@
+# 失败条目，放在账本最前面。声称 X / 实为 Y / 错在 Z。
+id: L-2026-0001
+version: 1
+status: sealed
+title: "w† 谐波 Hasse 线证伪（失败条目）"
+domain: math.combinatorics
+
+statement:
+  informal: |
+    声称 X：调和 Hasse 权重 w† 线可给出 Φ† ≥ 1/2，从而推进 Frankl 猜想的单层不等式路线。
+    实为 Y：2026-12-02 在 Gate G1 被 twin-clone 分配族证伪，精确值 Φ† ≈ 0.49887410 < 1/2；
+    全部 125 个三参数核变体均被证伪，Gate G2 取消。
+    错在 Z：该核族在 twin-clone 分配结构下存在系统性低于 1/2 的取值，单层不等式路线在此核族上不成立。
+  informal_confirmed_by: "作者本人（自签，失败条目）"
+  informal_confirmed_at: "2026-12-08T11:30:00+09:00"
+  formal_restatement: "Phi-dagger >= 1/2 for all admissible kernels (harmonic Hasse w-dagger line)"
+  formal_statement_hash: "sha256:2d2abdeeb6a29784ce0516458448403723a781914de63e2a30c20debeef48e96"
+
+provenance:
+  generator: "executor agent (math campaign)"
+  generator_version: "2026-12-02 run"
+  generated_at: "2026-12-02"
+  prompt_policy: "executor instruction v2, Gate G1 falsification test"
+  prompt_policy_hash: "sha256:e8d1a6819aa0c91db4b3d575661abb4a2d9f52264cce5ee74a18af3eb6b4ef3c"
+
+certificate:
+  type: script
+  path: "artifacts/wdagger/counterexample (twin-clone distributive family, exact Fraction arithmetic)"
+  sha256: "sha256:85be72dcb91ece2b69dc4920084541152442634d63f73e53a43015eff3699cb6"
+  toolchain: "python3 exact-Fraction arithmetic"
+  env_lock_hash: "sha256:43770e2b914d8e5826e243eea7338be4a23dcb62404cc880acf9b66b1bb8bf73"
+  axioms_declared: []
+  custom_axioms: []
+  implemented_by_checked: false
+
+independent_reconstruction:
+  second_source:
+    generator: "none (single-source falsification; grade F does not require dual formalization)"
+    path: ""
+    sha256: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  comparison: none
+  divergences: []
+
+audit:
+  kernel_check: na
+  mapping_audit:
+    quantifiers: pass
+    hypotheses: pass
+    definitions: pass
+    target_completeness: pass
+    notes: "反例直接命中原声称的量词范围：存在容许核使 Phi-dagger < 1/2。"
+  grade: F
+  evidence:
+    - "twin-clone distributive family: exact Phi-dagger approx 0.49887410 < 1/2 (2026-12-02, Gate G1)"
+    - "all 125 three-parameter kernel variants falsified"
+    - "Gate G2 cancelled as consequence"
+    - "Frankl conjecture itself unaffected (approx 85% credence true); only this proof line is dead"
+  reproducibility:
+    command: "python3 ../protocol/runner/validate.py entries/2026-12-02-wdagger-falsified.yaml"
+    expected_exit: 0
+
+human_judgement:
+  - point: "informal_confirmed"
+    who: "作者本人"
+    reason: "确认失败条目陈述与原始声称一致；本条目为公开认错记录"
+    at: "2026-12-08T11:30:00+09:00"
+  - point: "grade_assigned"
+    who: "作者本人"
+    reason: "可执行反例存在，判 F 而非 N"
+    at: "2026-12-08T11:30:00+09:00"
+
+anchors:
+  opentimestamp_proof: "pending (stage 0b)"
+  git_commit: "pending (repo not yet created; user creates manually)"
+  committed_by: "人工签名：待仓库创建后人签 commit"
+errata: []
