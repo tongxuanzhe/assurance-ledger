@@ -1,0 +1,73 @@
+# 条件性结果条目：判级 C（非形式证书/纸面层），不宣称已证明 Frankl。
+id: L-2026-0002
+version: 1
+status: sealed
+title: "Frankl 并集闭合猜想 height≤5（条件于 Tian 结果，executor 声称）"
+domain: math.combinatorics
+
+statement:
+  informal: |
+    声称：Frankl union-closed 猜想对 height ≤ 5 成立，条件于 Tian (arXiv:2608.25147)
+    的 height ≤ 4 结果。executor 声称 Lean 形式化 BooleanDisjointUnionBound.lean
+    约 1650 行、零 sorry。该 Lean 文件未进入公开仓库，独立复核未完成；
+    另有竞争性声称（we-solve Math-7809）宣称无条件 height≤5，
+    其 Theorem 5.2 Steps 3-6 尚待非 Claude 检查者独立核验。
+  informal_confirmed_by: "作者本人（自签，条件性声称）"
+  informal_confirmed_at: "2026-12-09T13:30:00+09:00"
+  formal_restatement: "Frankl union-closed conjecture holds for families of height <= 5, conditional on Tian arXiv:2608.25147"
+  formal_statement_hash: "sha256:df517a5210f9b6ffc34c74de53d35dc1e58c72a11aa89e8f8942801f7c6d882d"
+
+provenance:
+  generator: "executor agent (math campaign)"
+  generator_version: "2026-11/12 runs"
+  generated_at: "2026-12-02"
+  prompt_policy: "executor instruction, statement-equivalence audit required (Lean compiles != problem solved)"
+  prompt_policy_hash: "sha256:a0d744ead91f26733f2833274d26d5c760444def1543c72f45ecbcc2046b6dbd"
+
+certificate:
+  type: paper
+  path: "executor-claimed Lean file BooleanDisjointUnionBound.lean (not in public repo; tongxuanzhe/frankl-union-closed)"
+  sha256: "sha256:70c41a6cf01e0e5186cf6e078b1943885ddcdb251389e9f90e65094a0208f14d"
+  toolchain: "Lean 4 (executor-claimed, not independently rerun for this entry)"
+  env_lock_hash: "sha256:63685b53d614a15975c8418ff3f4bc32444950d70657788ab69c536e77977a2c"
+  axioms_declared: []
+  custom_axioms: []
+  implemented_by_checked: false
+
+independent_reconstruction:
+  second_source:
+    generator: "none yet (gate: independent non-Claude check of competing claim Thm 5.2 Steps 3-6)"
+    path: ""
+    sha256: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  comparison: none
+  divergences: []
+
+audit:
+  kernel_check: na
+  mapping_audit:
+    quantifiers: pass
+    hypotheses: pass
+    definitions: pass
+    target_completeness: pass
+    notes: "映射为纸面审查：条件性（依赖 Tian）已明示，未冒充无条件结果；形式陈述与原文的等价性未经双形式化对照。"
+  grade: C
+  evidence:
+    - "executor claim: Lean ~1650 lines, zero sorry, conditional on Tian arXiv:2608.25147"
+    - "Lean file not in public repo; kernel check not independently rerun for this entry, hence not B/A"
+    - "competing unconditional claim exists (we-solve Math-7809), first-pass audit credence ~65-70%, gate pending"
+    - "MK3 branch claim |MaxJ|<=6 unmerged, LP certificates not archived, Thm 2.14 credence ~75% (separate claim, not this entry)"
+  reproducibility:
+    command: "python3 ../assurance-protocol/runner/validate.py entries/2026-12-09-frankl-height5-conditional.yaml"
+    expected_exit: 0
+
+human_judgement:
+  - point: "grade_assigned"
+    who: "作者本人"
+    reason: "证书未公开、内核未独立复跑、无双形式化，判 C 而非 B；条件性明示，不宣称解决 Frankl"
+    at: "2026-12-09T13:30:00+09:00"
+
+anchors:
+  opentimestamp_proof: "see timestamps/ (stage 0b)"
+  git_commit: "pending push"
+  committed_by: "tongxuanzhe (via Muse, stage 0b)"
+errata: []

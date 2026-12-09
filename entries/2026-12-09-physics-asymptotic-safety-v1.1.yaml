@@ -1,0 +1,74 @@
+# 论文+脚本条目：判级 C（脚本可重跑，但非形式证书，定理未经独立专家评审）。
+id: L-2026-0003
+version: 1
+status: sealed
+title: "Partial-Wave Unitarity in Lorentzian Asymptotically Safe Gravity v1.1.0"
+domain: physics.quantum-gravity
+
+statement:
+  informal: |
+    论文 v1.1.0（Zenodo DOI 10.5281/zenodo.24948410，取代 v1.0.0）
+    声称 Lorentzian 渐近安全引力中分波幺正性相关界与窗口；
+    五个验证脚本可重跑并复现文中数值（N_eff=283/3、0.212 界、
+    527/279/94 三相扫描、eta_V=1.168、窗口 [0.46, 1.62]）。
+    作者未逐行核验 Theorems 1-3；权重 0.65/0.28/0.07 为唯象输入，
+    无 Wetterich 流推导；Lambda_V 依赖 ansatz。诚实干净，但未证明。
+  informal_confirmed_by: "作者本人（自签，披露级声称）"
+  informal_confirmed_at: "2026-12-09T13:30:00+09:00"
+  formal_restatement: "Partial-wave unitarity bounds in Lorentzian asymptotically safe gravity, v1.1.0, DOI 10.5281/zenodo.24948410"
+  formal_statement_hash: "sha256:308280c049bfa01d15abe81a208c8797281ae2466ca5c9fabd94b4a0c10f70d4"
+
+provenance:
+  generator: "Google Gemini (collaboration) + author review"
+  generator_version: "2026-12-08 v1.1.0"
+  generated_at: "2026-12-08"
+  prompt_policy: "audit cycle: fabricated PRW eta removed, citations resolved, assumptions disclosed"
+  prompt_policy_hash: "sha256:4222eceba4dbe423b4c4a2b14111812ad43cefb6dbb804a05f949ad9afd8a7cb"
+
+certificate:
+  type: script
+  path: "github.com/tongxuanzhe/asymptotic-safety-eikonal computations/ (five verification scripts)"
+  sha256: "sha256:fc019156a24201525cbf56f1d8f1684f2c2da6c3bf6a7b75bec004697fcbd01e"
+  toolchain: "python3 verification scripts, rerun clean 2026-12-08"
+  env_lock_hash: "sha256:93bb190ac95c0dd306e1772d3d47252eb32fa809aeca6080e018e2e39b4ecf1d"
+  axioms_declared: []
+  custom_axioms: []
+  implemented_by_checked: false
+
+independent_reconstruction:
+  second_source:
+    generator: "none (no independent expert review yet)"
+    path: ""
+    sha256: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  comparison: none
+  divergences: []
+
+audit:
+  kernel_check: na
+  mapping_audit:
+    quantifiers: pass
+    hypotheses: pass
+    definitions: pass
+    target_completeness: pass
+    notes: "脚本复现数值 != 定理成立；陈述映射为披露审查：假设与唯象输入已明示，模型层为已披露弱点。"
+  grade: C
+  evidence:
+    - "five scripts rerun clean 2026-12-08 reproducing stated numbers"
+    - "35 references verified real after PRW removal; cited numbers checked"
+    - "Theorems 1-2 audit credence 85-90%, no independent expert review, author did not line-verify Theorems 1-3"
+    - "at FLPR true fixed point eta_V=0.952 below Tier-2 threshold 0.98 vs paper 1.165 at mu_h=0 (disclosed)"
+  reproducibility:
+    command: "python3 ../assurance-protocol/runner/validate.py entries/2026-12-09-physics-asymptotic-safety-v1.1.yaml"
+    expected_exit: 0
+
+human_judgement:
+  - point: "grade_assigned"
+    who: "作者本人"
+    reason: "脚本可重跑但非形式证书、无独立专家评审，判 C；不宣称定理已证明"
+    at: "2026-12-09T13:30:00+09:00"
+
+anchors:
+  opentimestamp_proof: "see timestamps/ (stage 0b)"
+  git_commit: "pending push"
+  committed_by: "tongxuanzhe (via Muse, stage 0b)"
+errata: []
